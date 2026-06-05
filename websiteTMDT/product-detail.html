@@ -1,0 +1,431 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - iPhone 14 Pro Max</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="https://cloudflare.com">
+
+    <style>
+        :root {
+            --brand: #1f2937;
+            --brand-soft: #eff4ff;
+            --bg: #f7f9fb;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        header {
+            background: var(--brand);
+            box-shadow: 0 4px 12px rgba(13, 71, 161, 0.15);
+        }
+
+        .navbar {
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand i,
+        .nav-link i {
+            margin-right: 8px;
+        }
+
+        .product-detail-page {
+            padding: 40px 0 80px;
+        }
+
+        .breadcrumb-card {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 18px 50px rgba(15, 23, 42, .06);
+        }
+
+        .product-card {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .product-image-card,
+        .product-info-card {
+            background: var(--surface);
+            border-radius: 1.25rem;
+            box-shadow: 0 16px 42px rgba(15, 23, 42, .08);
+            padding: 1.5rem;
+        }
+
+        .main-img {
+            width: 100%;
+            border-radius: 1rem;
+            object-fit: cover;
+            display: block;
+        }
+
+        .thumb-images {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .thumb-images img {
+            width: 100%;
+            border-radius: 0.9rem;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: transform .2s ease, border-color .2s ease;
+        }
+
+        .thumb-images img:hover {
+            transform: translateY(-2px);
+            border-color: var(--brand);
+        }
+
+        .product-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+        }
+
+        .product-subtitle {
+            color: var(--muted);
+            margin-bottom: 1.3rem;
+        }
+
+        .product-price {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #e11d48;
+            margin-bottom: 1rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 1.5rem;
+            color: #f59e0b;
+        }
+
+        .rating span {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .feature-pill {
+            background: var(--brand-soft);
+            color: var(--brand);
+            padding: 0.65rem 1rem;
+            border-radius: 999px;
+            display: inline-block;
+            margin-right: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 1.75rem;
+            margin-bottom: 0.75rem;
+            color: hsl(222, 47%, 11%);
+        }
+
+        .product-desc {
+            color: #475569;
+            line-height: 1.85;
+        }
+
+        .specs-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            color: #475569;
+            line-height: 1.9;
+        }
+
+        .specs-list li {
+            position: relative;
+            padding-left: 1.4rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .specs-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--brand);
+        }
+
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 1.75rem;
+        }
+
+        .quantity-group {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #d1d5db;
+            border-radius: 0.9rem;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            width: 46px;
+            height: 46px;
+            border: none;
+            background: #fff;
+            color: var(--brand);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .quantity-input {
+            width: 64px;
+            border: none;
+            text-align: center;
+            font-size: 1rem;
+            color: var(--text);
+            padding: 0.75rem 0;
+            background: #fff;
+        }
+
+        .btn-add-cart {
+            background: var(--brand);
+            color: #fff;
+            border: none;
+            border-radius: 0.95rem;
+            padding: 0.95rem 1.25rem;
+            font-weight: 700;
+            width: 100%;
+
+        }
+
+        .btn-add-cart:hover {
+            background: #122f6f;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 0.95rem 1.25rem;
+            border-radius: 0.95rem;
+            border: 1px solid #cbd5e1;
+            color: var(--text);
+            text-decoration: none;
+            background: #ffffff;
+        }
+
+        footer {
+            background: var(--brand);
+            color: rgba(255, 255, 255, .85);
+            padding: 2.5rem 0;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul {
+            padding: 0;
+            list-style: none;
+            margin: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 1.75rem;
+            color: rgba(255, 255, 255, .72);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 991.98px) {
+            .product-card {
+                grid-template-columns: 1fr;
+            }
+
+            .action-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark justify-content-around">
+            <div class="container">
+                <a href="#" class="navbar-brand fw-bold fs-4">
+                    <i class="fa-solid fa-bag-shopping"></i> TechStore
+                </a>
+
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Sản phẩm</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Khuyến mãi</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Liên hệ</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link fs-5" href="#">
+                                <i class="fa-solid fa-cart-arrow-down"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="product-detail-page">
+        <div class="container">
+            <div class="breadcrumb-card mb-4">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 bg-transparent p-0">
+                        <li class="breadcrumb-item"><a href="index.html"
+                                class="text-decoration-none text-secondary">Trang chủ</a></li>
+                        <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-secondary">Điện
+                                thoại</a></li>
+                        <li class="breadcrumb-item active text-dark" aria-current="page">iPhone 14 Pro Max</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <section class="product-card">
+                <div class="product-image-card">
+                    <img src="https://cdn.tgdd.vn/Products/Images/42/289700/Kit/iphone-14-pro-max-note-new.jpg"
+                        alt="iPhone 14 Pro Max" class="main-img" id="mainImage">
+
+                </div>
+
+                <div class="product-info-card">
+                    <div class="product-title">iPhone 14 Pro Max</div>
+                    <div class="product-subtitle">Phiên bản chính hãng, bảo hành 12 tháng, giao hàng nhanh toàn quốc.
+                    </div>
+
+                    <div class="product-price">28.990.000₫</div>
+                    <div class="rating">
+                        <div style="color: #f39c12; font-size: 24px;">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="section-title">Mô tả sản phẩm</div>
+                    <p class="product-desc">
+                        iPhone 14 Pro Max với thiết kế sang trọng, hiệu năng mạnh mẽ với chip A16 Bionic, camera 48MP
+                        chụp ảnh sắc nét và màn hình Super Retina XDR siêu nét.
+                    </p>
+
+                    <div class="section-title">Thông số kỹ thuật</div>
+                    <ul class="specs-list">
+                        <li>Màn hình: 6.7 inch Super Retina XDR</li>
+                        <li>Chip: A16 Bionic</li>
+                        <li>RAM: 6GB</li>
+                        <li>Bộ nhớ trong: 128GB / 256GB / 512GB / 1TB</li>
+                        <li>Camera sau: 48MP + 12MP + 12MP</li>
+                        <li>Camera trước: 12MP</li>
+                        <li>Pin: Hỗ trợ sạc nhanh</li>
+                    </ul>
+
+                    <div class="action-row  mt-4">
+                        <div class="quantity-group">
+                            <button class="quantity-btn" type="button" onclick="updateQty(-1)">−</button>
+                            <input type="text" id="quantity" class="quantity-input" value="1" readonly>
+                            <button class="quantity-btn" type="button" onclick="updateQty(1)">+</button>
+                        </div>
+                        <div class="d-grid gap-3 d-md-block justify-content-end">
+                            <button class="btn-add-cart" id="btnAddToCart">Thêm vào giỏ</button>
+                            <a href="index.html" class="btn-back">Quay lại</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container border-top border-gray-300 ">
+            <div class="row gy-4">
+                <div class="col-md-4 footer-col">
+                    <h4>TechStore</h4>
+                    <p>Cửa hàng cung cấp sản phẩm công nghệ chính hãng, giá tốt, giao hàng nhanh.</p>
+                </div>
+                <div class="col-md-4 footer-col">
+                    <h4>Danh mục</h4>
+                    <ul>
+                        <li>Điện thoại</li>
+                        <li>Laptop</li>
+                        <li>Tai nghe</li>
+                        <li>Phụ kiện</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 footer-col">
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li>Chính sách đổi trả</li>
+                        <li>Hướng dẫn mua hàng</li>
+                        <li>Bảo hành</li>
+                        <li>Liên hệ</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 TechStore. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function updateQty(val) {
+            const qtyInput = document.getElementById('quantity');
+            const currentQty = Math.max(1, parseInt(qtyInput.value || '1', 10) + val);
+            qtyInput.value = currentQty;
+        }
+
+        function changeImage(src) {
+            document.getElementById('mainImage').src = src;
+        }
+
+        document.getElementById('btnAddToCart').addEventListener('click', function () {
+            alert('Đã thêm sản phẩm vào giỏ hàng');
+        });
+    </script>
+</body>
+
+</html>
